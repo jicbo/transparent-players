@@ -23,12 +23,3 @@ A **client-side** Fabric mod that lets you toggle player transparency — includ
 ```
 
 The jar is written to `build/libs/transparent-players-1.0.0.jar`.
-
-## Links
-
-- Source: https://github.com/jicbo/transparent-players
-- Issues: https://github.com/jicbo/transparent-players/issues
-
-## License
-
-MIT — see [LICENSE](LICENSE).
