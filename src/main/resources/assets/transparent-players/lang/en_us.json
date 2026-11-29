@@ -1,0 +1,9 @@
+{
+	"key.category.transparent-players.main": "Transparent Players",
+	"key.transparent-players.toggle": "Toggle Player Transparency",
+	"options.transparent_players.title": "Transparent Players",
+	"options.transparent_players.enabled": "Transparency: %s",
+	"options.transparent_players.on": "ON",
+	"options.transparent_players.off": "OFF",
+	"options.transparent_players.opacity": "Opacity"
+}

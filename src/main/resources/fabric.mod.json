@@ -1,0 +1,45 @@
+{
+	"schemaVersion": 1,
+	"id": "transparent-players",
+	"version": "${version}",
+	"name": "Transparent Players",
+	"description": "Client-side mod that lets you toggle player transparency, including their armor.",
+	"authors": [
+		"jicbo"
+	],
+	"contact": {
+		"homepage": "https://github.com/jicbo/transparent-players",
+		"sources": "https://github.com/jicbo/transparent-players",
+		"issues": "https://github.com/jicbo/transparent-players/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/transparent-players/icon.png",
+	"environment": "client",
+	"mixins": [
+		"transparent-players.mixins.json",
+		{
+			"config": "transparent-players.client.mixins.json",
+			"environment": "client"
+		}
+	],
+	"entrypoints": {
+		"main": [
+			"com.transparent_players.TransparentPlayers"
+		],
+		"client": [
+			"com.transparent_players.client.TransparentPlayersClient"
+		],
+		"modmenu": [
+			"com.transparent_players.client.integration.ModMenuIntegration"
+		]
+	},
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"recommends": {
+		"modmenu": "*"
+	}
+}
