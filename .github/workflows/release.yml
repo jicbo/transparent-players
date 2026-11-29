@@ -53,7 +53,7 @@ jobs:
 
       - name: publish to GitHub + Modrinth
         if: steps.tag.outputs.exists == 'false' && env.MODRINTH_TOKEN != ''
-        uses: Kir-Antipov/mc-publish@v1
+        uses: Kir-Antipov/mc-publish@v3
         with:
           # Modrinth project id or slug (change if your slug differs)
           modrinth-id: transparent-players
@@ -66,4 +66,4 @@ jobs:
           loaders: fabric
           github-tag: v${{ steps.version.outputs.version }}
           github-generate-changelog: true
-          github-release-draft: false
+          github-draft: false
