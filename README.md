@@ -1,6 +1,6 @@
 # transparent-players
 
-A **client-side** Fabric mod that lets you toggle player transparency — including their armor.
+A **client-side** Fabric mod that lets you toggle player transparency, including their armor.
 
 ## Features
 

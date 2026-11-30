@@ -51,6 +51,12 @@ jobs:
       - name: drop sources jar
         run: rm -f build/libs/*-sources.jar
 
+      - name: extract changelog for this version
+        run: |
+          v="${{ steps.version.outputs.version }}"
+          awk -v v="$v" '$0=="## " v {f=1;next} f&&/^## /{f=0} f' CHANGELOG.md > changelog.md
+          if [ ! -s changelog.md ]; then cp CHANGELOG.md changelog.md; fi
+
       - name: publish to GitHub + Modrinth
         if: steps.tag.outputs.exists == 'false' && env.MODRINTH_TOKEN != ''
         uses: Kir-Antipov/mc-publish@v3
@@ -67,3 +73,4 @@ jobs:
           github-tag: v${{ steps.version.outputs.version }}
           github-generate-changelog: true
           github-draft: false
+          modrinth-changelog-file: changelog.md
