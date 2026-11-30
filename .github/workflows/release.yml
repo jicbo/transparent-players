@@ -8,8 +8,6 @@ on:
 permissions:
   contents: write
 
-# Only publish when the Modrinth token is configured, so the workflow can be
-# merged before the secret is added without failing.
 env:
   MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
 
@@ -61,7 +59,6 @@ jobs:
         if: steps.tag.outputs.exists == 'false' && env.MODRINTH_TOKEN != ''
         uses: Kir-Antipov/mc-publish@v3
         with:
-          # Modrinth project id or slug (change if your slug differs)
           modrinth-id: transparent-players
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
