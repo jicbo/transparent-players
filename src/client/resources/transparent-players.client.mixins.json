@@ -6,6 +6,7 @@
 		"LivingEntityRendererMixin",
 		"EquipmentLayerRendererMixin",
 		"CapeLayerMixin",
+		"CustomHeadLayerMixin",
 		"OptionsMixin"
 	],
 	"injectors": {
