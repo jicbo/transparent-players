@@ -22,6 +22,8 @@ public final class TransparentPlayersConfig {
 	public boolean enabled = false;
 	/** Opacity of transparent players, from 0.0 (invisible) to 1.0 (opaque). */
 	public float opacity = 0.5f;
+	/** Whether to force vanilla Improved Transparency (OIT) so translucent terrain sorts correctly. */
+	public boolean forceImprovedTransparency = true;
 
 	private static TransparentPlayersConfig instance;
 

@@ -5,5 +5,7 @@
 	"options.transparent_players.enabled": "Transparency: %s",
 	"options.transparent_players.on": "ON",
 	"options.transparent_players.off": "OFF",
-	"options.transparent_players.opacity": "Opacity"
+	"options.transparent_players.opacity": "Opacity",
+	"options.transparent_players.force_oit": "Force OIT: %s",
+	"options.transparent_players.force_oit.tooltip": "Forces Minecraft's Improved Transparency (OIT) on. Without it, objects behind a transparent player (portals, glass, water) won't render correctly. Applies immediately."
 }

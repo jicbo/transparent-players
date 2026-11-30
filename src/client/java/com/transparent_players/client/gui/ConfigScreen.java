@@ -2,9 +2,11 @@ package com.transparent_players.client.gui;
 
 import com.transparent_players.client.TransparentPlayersConfig;
 
+import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractSliderButton;
 import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
@@ -38,7 +40,21 @@ public class ConfigScreen extends Screen {
 				new OpacitySlider(x, 75, width, 20, Component.translatable("options.transparent_players.opacity"), TransparentPlayersConfig.get().opacity)
 		);
 
-		this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> this.onClose()).bounds(x, 105, width, 20).build());
+		this.addRenderableWidget(
+				Button.builder(oitMessage(), button -> {
+					TransparentPlayersConfig config = TransparentPlayersConfig.get();
+					config.forceImprovedTransparency = !config.forceImprovedTransparency;
+					button.setMessage(oitMessage());
+					if (this.minecraft != null) {
+						this.minecraft.options.improvedTransparency().set(config.forceImprovedTransparency);
+					}
+				})
+						.tooltip(Tooltip.create(Component.translatable("options.transparent_players.force_oit.tooltip")))
+						.bounds(x, 105, width, 20)
+						.build()
+		);
+
+		this.addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> this.onClose()).bounds(x, 135, width, 20).build());
 	}
 
 	private static Component enabledMessage() {
@@ -47,6 +63,16 @@ public class ConfigScreen extends Screen {
 
 	private static Component enabledText() {
 		return TransparentPlayersConfig.get().enabled
+				? Component.translatable("options.transparent_players.on")
+				: Component.translatable("options.transparent_players.off");
+	}
+
+	private static Component oitMessage() {
+		return Component.translatable("options.transparent_players.force_oit", oitText());
+	}
+
+	private static Component oitText() {
+		return TransparentPlayersConfig.get().forceImprovedTransparency
 				? Component.translatable("options.transparent_players.on")
 				: Component.translatable("options.transparent_players.off");
 	}
