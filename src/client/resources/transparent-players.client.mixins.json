@@ -5,7 +5,8 @@
 	"client": [
 		"LivingEntityRendererMixin",
 		"EquipmentLayerRendererMixin",
-		"CapeLayerMixin"
+		"CapeLayerMixin",
+		"OptionsMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
