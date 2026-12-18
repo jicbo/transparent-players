@@ -13,8 +13,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
- * Hides items held in a player's hands when held-item hiding is enabled and
- * the held-item opacity is set to 0.
+ * Hides or marks as translucent items held in a player's hands.
  */
 @Mixin(ItemInHandLayer.class)
 public class ItemInHandLayerMixin {
@@ -23,9 +22,21 @@ public class ItemInHandLayerMixin {
 			at = @At("HEAD"),
 			cancellable = true
 	)
-	private void transparent_players$hideHeldItems(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, ArmedEntityRenderState state, float yRot, float xRot, CallbackInfo ci) {
-		if (TransparentPlayersClient.shouldApplyHeldItems() && TransparentPlayersClient.heldItemsOpacity() <= 0.001f) {
-			ci.cancel();
+	private void transparent_players$beginHeldItems(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, ArmedEntityRenderState state, float yRot, float xRot, CallbackInfo ci) {
+		if (TransparentPlayersClient.shouldApplyHeldItems()) {
+			if (TransparentPlayersClient.heldItemsOpacity() <= 0.001f) {
+				ci.cancel();
+				return;
+			}
+			TransparentPlayersClient.beginHeldItemRender();
 		}
+	}
+
+	@Inject(
+			method = "submit(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/SubmitNodeCollector;ILnet/minecraft/client/renderer/entity/state/ArmedEntityRenderState;FF)V",
+			at = @At("RETURN")
+	)
+	private void transparent_players$endHeldItems(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, ArmedEntityRenderState state, float yRot, float xRot, CallbackInfo ci) {
+		TransparentPlayersClient.endHeldItemRender();
 	}
 }

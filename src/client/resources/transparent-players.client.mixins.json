@@ -8,6 +8,8 @@
 		"CapeLayerMixin",
 		"CustomHeadLayerMixin",
 		"ItemInHandLayerMixin",
+		"SubmitNodeCollectionMixin",
+		"ItemFeatureRendererMixin",
 		"OptionsMixin"
 	],
 	"injectors": {
