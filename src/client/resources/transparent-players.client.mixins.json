@@ -7,6 +7,10 @@
 		"EquipmentLayerRendererMixin",
 		"CapeLayerMixin",
 		"CustomHeadLayerMixin",
+		"ItemInHandLayerMixin",
+		"SubmitNodeCollectionMixin",
+		"ItemFeatureRendererMixin",
+		"FeatureRenderDispatcherMixin",
 		"OptionsMixin"
 	],
 	"injectors": {

@@ -3,9 +3,14 @@
 	"key.transparent-players.toggle": "Toggle Player Transparency",
 	"options.transparent_players.title": "Transparent Players",
 	"options.transparent_players.enabled": "Transparency: %s",
+	"options.transparent_players.player_models": "Player Models: %s",
+	"options.transparent_players.player_models.opacity": "Player Opacity",
+	"options.transparent_players.armor_wearables": "Armor & Wearables: %s",
+	"options.transparent_players.armor_wearables.opacity": "Armor Opacity",
+	"options.transparent_players.held_items": "Held Items: %s",
+	"options.transparent_players.held_items.opacity": "Held Opacity",
 	"options.transparent_players.on": "ON",
 	"options.transparent_players.off": "OFF",
-	"options.transparent_players.opacity": "Opacity",
 	"options.transparent_players.force_oit": "Force OIT: %s",
 	"options.transparent_players.force_oit.tooltip": "Forces Minecraft's Improved Transparency (OIT) on. Without it, objects behind a transparent player (portals, glass, water) won't render correctly. Applies immediately."
 }

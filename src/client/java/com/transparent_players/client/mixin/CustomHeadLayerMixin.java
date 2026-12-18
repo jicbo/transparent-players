@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class CustomHeadLayerMixin {
 	@Inject(method = "submit", at = @At("HEAD"), cancellable = true)
 	private void transparent_players$hideWornHead(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, LivingEntityRenderState state, float yRot, float xRot, CallbackInfo ci) {
-		if (TransparentPlayersClient.shouldApply()) {
+		if (TransparentPlayersClient.shouldApplyArmorWearables()) {
 			ci.cancel();
 		}
 	}

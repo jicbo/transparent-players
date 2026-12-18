@@ -20,7 +20,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public class CapeLayerMixin {
 	@Inject(method = "submit", at = @At("HEAD"), cancellable = true)
 	private void transparent_players$hideCape(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, AvatarRenderState state, float yRot, float xRot, CallbackInfo ci) {
-		if (TransparentPlayersClient.shouldApply()) {
+		if (TransparentPlayersClient.shouldApplyArmorWearables()) {
 			ci.cancel();
 		}
 	}

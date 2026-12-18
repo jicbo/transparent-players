@@ -7,8 +7,13 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.renderer.feature.ItemFeatureRenderer;
 
 import com.mojang.blaze3d.platform.InputConstants;
+
+import java.util.Collections;
+import java.util.IdentityHashMap;
+import java.util.Set;
 
 /**
  * Client entrypoint. Registers the toggle keybind (default {@code H}) and keeps
@@ -21,6 +26,10 @@ public class TransparentPlayersClient implements ClientModInitializer {
 	private static KeyMapping toggleKey;
 	/** Depth counter of nested player-avatar renders (see LivingEntityRendererMixin). */
 	private static int renderPlayerDepth = 0;
+	/** Depth counter of nested held-item renders (see ItemInHandLayerMixin). */
+	private static int renderHeldItemDepth = 0;
+	/** Held-item submits created while a player's held item renders; cleared after FeatureRenderDispatcher.prepareFrame. */
+	private static final Set<ItemFeatureRenderer.Submit> translucentItemSubmits = Collections.newSetFromMap(new IdentityHashMap<>());
 
 	@Override
 	public void onInitializeClient() {
@@ -55,13 +64,70 @@ public class TransparentPlayersClient implements ClientModInitializer {
 		return renderPlayerDepth > 0;
 	}
 
-	/** Whether transparency should be applied right now. */
-	public static boolean shouldApply() {
-		return isRenderingPlayer() && TransparentPlayersConfig.get().enabled;
+	/** Whether player model transparency should be applied right now. */
+	public static boolean shouldApplyPlayerModels() {
+		TransparentPlayersConfig config = TransparentPlayersConfig.get();
+		return isRenderingPlayer() && config.enabled && config.playerModelsEnabled;
 	}
 
-	/** Current configured opacity, clamped to [0, 1]. */
-	public static float opacity() {
-		return TransparentPlayersConfig.get().opacity;
+	/** Current configured player model opacity, clamped to [0, 1]. */
+	public static float playerModelsOpacity() {
+		return TransparentPlayersConfig.get().playerModelsOpacity;
+	}
+
+	/** Whether armor and wearable transparency should be applied right now. */
+	public static boolean shouldApplyArmorWearables() {
+		TransparentPlayersConfig config = TransparentPlayersConfig.get();
+		return isRenderingPlayer() && config.enabled && config.armorWearablesEnabled;
+	}
+
+	/** Current configured armor and wearable opacity, clamped to [0, 1]. */
+	public static float armorWearablesOpacity() {
+		return TransparentPlayersConfig.get().armorWearablesOpacity;
+	}
+
+	/** Whether held item hiding/transparency should be applied right now. */
+	public static boolean shouldApplyHeldItems() {
+		TransparentPlayersConfig config = TransparentPlayersConfig.get();
+		return isRenderingPlayer() && config.enabled && config.heldItemsEnabled;
+	}
+
+	/** Current configured held item opacity, clamped to [0, 1]. */
+	public static float heldItemsOpacity() {
+		return TransparentPlayersConfig.get().heldItemsOpacity;
+	}
+
+	/** Called by ItemInHandLayerMixin when a player's held item begins rendering. */
+	public static void beginHeldItemRender() {
+		renderHeldItemDepth++;
+	}
+
+	/** Called by ItemInHandLayerMixin when a player's held item finishes rendering. */
+	public static void endHeldItemRender() {
+		if (renderHeldItemDepth > 0) {
+			renderHeldItemDepth--;
+		}
+	}
+
+	/** Whether a player's held item is currently being submitted translucently. */
+	public static boolean isRenderingHeldItem() {
+		return renderHeldItemDepth > 0 && shouldApplyHeldItems();
+	}
+
+	/** Marks a held-item submit as belonging to a translucent held item. */
+	public static void markTranslucentItemSubmit(ItemFeatureRenderer.Submit submit) {
+		if (submit != null) {
+			translucentItemSubmits.add(submit);
+		}
+	}
+
+	/** Returns whether the given held-item submit should render translucently. */
+	public static boolean isTranslucentItemSubmit(ItemFeatureRenderer.Submit submit) {
+		return submit != null && translucentItemSubmits.contains(submit);
+	}
+
+	/** Clears tracked translucent held-item submits after the frame has been prepared. */
+	public static void clearTranslucentItemSubmits() {
+		translucentItemSubmits.clear();
 	}
 }
