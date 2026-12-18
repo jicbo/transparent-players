@@ -10,6 +10,7 @@ permissions:
 
 env:
   MODRINTH_TOKEN: ${{ secrets.MODRINTH_TOKEN }}
+  CURSEFORGE_TOKEN: ${{ secrets.CURSEFORGE_TOKEN }}
 
 jobs:
   release:
@@ -55,12 +56,14 @@ jobs:
           awk -v v="$v" '$0=="## " v {f=1;next} f&&/^## /{f=0} f' CHANGELOG.md > changelog.md
           if [ ! -s changelog.md ]; then cp CHANGELOG.md changelog.md; fi
 
-      - name: publish to GitHub + Modrinth
-        if: steps.tag.outputs.exists == 'false' && env.MODRINTH_TOKEN != ''
+      - name: publish to GitHub + Modrinth + CurseForge
+        if: steps.tag.outputs.exists == 'false' && (env.MODRINTH_TOKEN != '' || env.CURSEFORGE_TOKEN != '')
         uses: Kir-Antipov/mc-publish@v3
         with:
           modrinth-id: transparent-players
           modrinth-token: ${{ secrets.MODRINTH_TOKEN }}
+          curseforge-id: 1884824
+          curseforge-token: ${{ secrets.CURSEFORGE_TOKEN }}
           github-token: ${{ secrets.GITHUB_TOKEN }}
           files: build/libs/*.jar
           name: Transparent Players ${{ steps.version.outputs.version }}
@@ -71,3 +74,4 @@ jobs:
           github-generate-changelog: true
           github-draft: false
           modrinth-changelog-file: changelog.md
+          curseforge-changelog-file: changelog.md
