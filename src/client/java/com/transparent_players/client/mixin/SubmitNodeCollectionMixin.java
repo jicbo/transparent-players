@@ -32,7 +32,9 @@ public class SubmitNodeCollectionMixin {
 			CallbackInfo ci
 	) {
 		if (TransparentPlayersClient.isRenderingHeldItem()) {
-			TransparentPlayersClient.markTranslucentItemQuads(quads);
+			TransparentPlayersClient.markTranslucentItemQuads(quads.all());
+			TransparentPlayersClient.markTranslucentItemQuads(quads.solid());
+			TransparentPlayersClient.markTranslucentItemQuads(quads.translucent());
 		}
 	}
 }
