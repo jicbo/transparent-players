@@ -7,6 +7,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 
 import net.minecraft.client.KeyMapping;
+import net.minecraft.client.renderer.feature.ItemFeatureRenderer;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
@@ -27,8 +28,8 @@ public class TransparentPlayersClient implements ClientModInitializer {
 	private static int renderPlayerDepth = 0;
 	/** Depth counter of nested held-item renders (see ItemInHandLayerMixin). */
 	private static int renderHeldItemDepth = 0;
-	/** ItemQuads submitted while rendering a player's held items, cleared after ItemFeatureRenderer.buildGroup. */
-	private static final Set<Object> translucentItemQuads = Collections.newSetFromMap(new IdentityHashMap<>());
+	/** Held-item submits created while a player's held item renders; cleared after FeatureRenderDispatcher.prepareFrame. */
+	private static final Set<ItemFeatureRenderer.Submit> translucentItemSubmits = Collections.newSetFromMap(new IdentityHashMap<>());
 
 	@Override
 	public void onInitializeClient() {
@@ -108,25 +109,25 @@ public class TransparentPlayersClient implements ClientModInitializer {
 		}
 	}
 
-	/** Whether a player's held item is currently being submitted. */
+	/** Whether a player's held item is currently being submitted translucently. */
 	public static boolean isRenderingHeldItem() {
 		return renderHeldItemDepth > 0 && shouldApplyHeldItems();
 	}
 
-	/** Marks an ItemQuads instance as belonging to a translucent held item. */
-	public static void markTranslucentItemQuads(Object quads) {
-		if (quads != null) {
-			translucentItemQuads.add(quads);
+	/** Marks a held-item submit as belonging to a translucent held item. */
+	public static void markTranslucentItemSubmit(ItemFeatureRenderer.Submit submit) {
+		if (submit != null) {
+			translucentItemSubmits.add(submit);
 		}
 	}
 
-	/** Returns whether the given ItemQuads instance should render translucently. */
-	public static boolean isTranslucentItemQuads(Object quads) {
-		return quads != null && translucentItemQuads.contains(quads);
+	/** Returns whether the given held-item submit should render translucently. */
+	public static boolean isTranslucentItemSubmit(ItemFeatureRenderer.Submit submit) {
+		return submit != null && translucentItemSubmits.contains(submit);
 	}
 
-	/** Clears tracked translucent ItemQuads after the item feature batch is built. */
-	public static void clearTranslucentItemQuads() {
-		translucentItemQuads.clear();
+	/** Clears tracked translucent held-item submits after the frame has been prepared. */
+	public static void clearTranslucentItemSubmits() {
+		translucentItemSubmits.clear();
 	}
 }

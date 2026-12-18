@@ -10,6 +10,7 @@
 		"ItemInHandLayerMixin",
 		"SubmitNodeCollectionMixin",
 		"ItemFeatureRendererMixin",
+		"FeatureRenderDispatcherMixin",
 		"OptionsMixin"
 	],
 	"injectors": {

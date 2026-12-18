@@ -24,11 +24,14 @@ public class ItemInHandLayerMixin {
 	)
 	private void transparent_players$beginHeldItems(PoseStack poseStack, SubmitNodeCollector collector, int lightCoords, ArmedEntityRenderState state, float yRot, float xRot, CallbackInfo ci) {
 		if (TransparentPlayersClient.shouldApplyHeldItems()) {
-			if (TransparentPlayersClient.heldItemsOpacity() <= 0.001f) {
+			float opacity = TransparentPlayersClient.heldItemsOpacity();
+			if (opacity <= 0.001f) {
 				ci.cancel();
 				return;
 			}
-			TransparentPlayersClient.beginHeldItemRender();
+			if (opacity < 0.999f) {
+				TransparentPlayersClient.beginHeldItemRender();
+			}
 		}
 	}
 
