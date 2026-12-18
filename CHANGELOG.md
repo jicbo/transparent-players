@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.3
+- Replaced the single opacity setting with per-feature transparency toggles and opacity sliders for player models, armor & wearables, and held items.
+- Held items are now rendered translucently using the held-items opacity, and hidden entirely when set to 0.
+
 ## 1.0.2
 - Worn heads (player/mob heads, carved pumpkins) are now hidden while transparency is enabled, revealing the player's own transparent head underneath.
 
