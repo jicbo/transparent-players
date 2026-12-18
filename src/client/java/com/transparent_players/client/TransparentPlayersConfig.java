@@ -20,8 +20,18 @@ public final class TransparentPlayersConfig {
 
 	/** Whether transparency is currently enabled. */
 	public boolean enabled = false;
-	/** Opacity of transparent players, from 0.0 (invisible) to 1.0 (opaque). */
-	public float opacity = 0.5f;
+	/** Whether player model transparency is enabled. */
+	public boolean playerModelsEnabled = true;
+	/** Opacity of transparent player models, from 0.0 (invisible) to 1.0 (opaque). */
+	public float playerModelsOpacity = 0.5f;
+	/** Whether armor and wearable item transparency is enabled. */
+	public boolean armorWearablesEnabled = true;
+	/** Opacity of transparent armor and wearables, from 0.0 (invisible) to 1.0 (opaque). */
+	public float armorWearablesOpacity = 0.5f;
+	/** Whether held item hiding/transparency is enabled. */
+	public boolean heldItemsEnabled = true;
+	/** Opacity of held items, from 0.0 (hidden) to 1.0 (opaque). */
+	public float heldItemsOpacity = 0.5f;
 	/** Whether to force vanilla Improved Transparency (OIT) so translucent terrain sorts correctly. */
 	public boolean forceImprovedTransparency = true;
 
@@ -68,11 +78,19 @@ public final class TransparentPlayersConfig {
 	}
 
 	public void clampOpacity() {
-		if (opacity < 0.0f) {
-			opacity = 0.0f;
-		} else if (opacity > 1.0f) {
-			opacity = 1.0f;
+		playerModelsOpacity = clamp01(playerModelsOpacity);
+		armorWearablesOpacity = clamp01(armorWearablesOpacity);
+		heldItemsOpacity = clamp01(heldItemsOpacity);
+	}
+
+	private static float clamp01(float value) {
+		if (value < 0.0f) {
+			return 0.0f;
 		}
+		if (value > 1.0f) {
+			return 1.0f;
+		}
+		return value;
 	}
 
 	public void toggle() {

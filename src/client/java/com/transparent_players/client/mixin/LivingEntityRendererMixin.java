@@ -48,15 +48,15 @@ public abstract class LivingEntityRendererMixin {
 
 	@Inject(method = "getRenderType", at = @At("HEAD"), cancellable = true)
 	private void transparent_players$translucentRenderType(LivingEntityRenderState state, boolean isBodyVisible, boolean forceTransparent, boolean appearGlowing, CallbackInfoReturnable<RenderType> cir) {
-		if (TransparentPlayersClient.shouldApply()) {
+		if (TransparentPlayersClient.shouldApplyPlayerModels()) {
 			cir.setReturnValue(RenderTypes.entityTranslucentCull(this.getTextureLocation(state)));
 		}
 	}
 
 	@ModifyReturnValue(method = "getModelTint", at = @At("RETURN"))
 	private int transparent_players$fadeTint(int original) {
-		if (TransparentPlayersClient.shouldApply()) {
-			return ARGB.multiplyAlpha(original, TransparentPlayersClient.opacity());
+		if (TransparentPlayersClient.shouldApplyPlayerModels()) {
+			return ARGB.multiplyAlpha(original, TransparentPlayersClient.playerModelsOpacity());
 		}
 		return original;
 	}

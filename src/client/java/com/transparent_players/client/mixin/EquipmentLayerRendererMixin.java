@@ -28,7 +28,7 @@ public class EquipmentLayerRendererMixin {
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorCutoutNoCull(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;")
 	)
 	private RenderType transparent_players$translucentArmor(Identifier texture) {
-		if (TransparentPlayersClient.shouldApply()) {
+		if (TransparentPlayersClient.shouldApplyArmorWearables()) {
 			return RenderTypes.entityTranslucentCull(texture);
 		}
 		return RenderTypes.armorCutoutNoCull(texture);
@@ -39,7 +39,7 @@ public class EquipmentLayerRendererMixin {
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/rendertype/RenderTypes;armorCutoutNoCullGlint(Lnet/minecraft/resources/Identifier;)Lnet/minecraft/client/renderer/rendertype/RenderType;")
 	)
 	private RenderType transparent_players$translucentArmorGlint(Identifier texture) {
-		if (TransparentPlayersClient.shouldApply()) {
+		if (TransparentPlayersClient.shouldApplyArmorWearables()) {
 			return RenderTypes.entityTranslucentCull(texture);
 		}
 		return RenderTypes.armorCutoutNoCullGlint(texture);
@@ -50,8 +50,8 @@ public class EquipmentLayerRendererMixin {
 			at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/layers/EquipmentLayerRenderer;getColorForLayer(Lnet/minecraft/client/resources/model/EquipmentClientInfo$Layer;I)I")
 	)
 	private int transparent_players$fadeArmorColor(int original) {
-		if (TransparentPlayersClient.shouldApply()) {
-			return ARGB.multiplyAlpha(original, TransparentPlayersClient.opacity());
+		if (TransparentPlayersClient.shouldApplyArmorWearables()) {
+			return ARGB.multiplyAlpha(original, TransparentPlayersClient.armorWearablesOpacity());
 		}
 		return original;
 	}

@@ -55,13 +55,36 @@ public class TransparentPlayersClient implements ClientModInitializer {
 		return renderPlayerDepth > 0;
 	}
 
-	/** Whether transparency should be applied right now. */
-	public static boolean shouldApply() {
-		return isRenderingPlayer() && TransparentPlayersConfig.get().enabled;
+	/** Whether player model transparency should be applied right now. */
+	public static boolean shouldApplyPlayerModels() {
+		TransparentPlayersConfig config = TransparentPlayersConfig.get();
+		return isRenderingPlayer() && config.enabled && config.playerModelsEnabled;
 	}
 
-	/** Current configured opacity, clamped to [0, 1]. */
-	public static float opacity() {
-		return TransparentPlayersConfig.get().opacity;
+	/** Current configured player model opacity, clamped to [0, 1]. */
+	public static float playerModelsOpacity() {
+		return TransparentPlayersConfig.get().playerModelsOpacity;
+	}
+
+	/** Whether armor and wearable transparency should be applied right now. */
+	public static boolean shouldApplyArmorWearables() {
+		TransparentPlayersConfig config = TransparentPlayersConfig.get();
+		return isRenderingPlayer() && config.enabled && config.armorWearablesEnabled;
+	}
+
+	/** Current configured armor and wearable opacity, clamped to [0, 1]. */
+	public static float armorWearablesOpacity() {
+		return TransparentPlayersConfig.get().armorWearablesOpacity;
+	}
+
+	/** Whether held item hiding/transparency should be applied right now. */
+	public static boolean shouldApplyHeldItems() {
+		TransparentPlayersConfig config = TransparentPlayersConfig.get();
+		return isRenderingPlayer() && config.enabled && config.heldItemsEnabled;
+	}
+
+	/** Current configured held item opacity, clamped to [0, 1]. */
+	public static float heldItemsOpacity() {
+		return TransparentPlayersConfig.get().heldItemsOpacity;
 	}
 }
