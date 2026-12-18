@@ -52,7 +52,7 @@ public class ItemFeatureRendererMixin {
 		if (this.transparent_players$currentTranslucent) {
 			List<BakedQuad> quads = submit.quads();
 			if (!quads.isEmpty()) {
-				return RenderTypes.itemTranslucent(quads.getFirst().materialInfo().sprite().atlasLocation());
+				return RenderTypes.entityTranslucentCull(quads.getFirst().materialInfo().sprite().atlasLocation());
 			}
 		}
 		return original;
